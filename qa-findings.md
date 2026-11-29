@@ -11,19 +11,24 @@
 
 ## Deuda técnica identificada
 
-- [ ] Reducir el chunk principal, actualmente superior a 500 kB minificado.
-- [ ] Eliminar el paquete de temas PrimeVue deprecado y conservar `@primeuix/themes`.
-- [ ] Revisar las cuatro alertas de seguridad reportadas por npm.
-- [ ] Tipar edificios, documentos y errores sin `any`.
-- [ ] Añadir pruebas de stores, guardas de router y servicios.
+- [x] Reducir el chunk principal, actualmente superior a 500 kB minificado. (2026-11-28: `manualChunks`; app ~11 kB, ningún chunk > 500 kB. Ver ADR-001 frontend.)
+- [x] Eliminar el paquete de temas PrimeVue deprecado y conservar `@primeuix/themes`. (2026-11-28: `@primevue/themes` retirado.)
+- [x] Revisar las cuatro alertas de seguridad reportadas por npm. (2026-11-28: vite 8, vue-tsc 3, axios → `npm audit` 0 vulnerabilidades.)
+- [x] Tipar edificios, documentos y errores sin `any`. (2026-11-28: 0 `any` en `src`.)
+- [x] Añadir pruebas de stores, guardas de router y servicios. (2026-11-28: Vitest + jsdom, 21 tests.)
 
 ## Áreas sin cobertura de tests
 
-- Login y restauración de sesión.
-- Cambio obligatorio de contraseña.
-- CRUD y filtros de tickets.
-- Administración de técnicos.
-- Rutas profundas y fallback SPA en producción.
+Cubiertas con Vitest (2026-11-28):
+
+- [x] Guard de router (`resolveNavigation`): auth, cambio de contraseña, adminOnly.
+- [x] Store de auth: login/logout/restauración de sesión.
+- [x] Store de tickets: carga, filtros y creación.
+- [x] Servicios de auth y tickets (URLs y efectos sobre localStorage).
+
+Pendiente (requiere montar componentes / e2e):
+
+- [ ] Render de vistas y formularios (componentes) y fallback SPA en producción.
 
 ## Verificación de despliegue 001
 

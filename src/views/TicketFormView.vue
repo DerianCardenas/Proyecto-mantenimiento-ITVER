@@ -7,11 +7,11 @@ import BaseLayout from '@/components/common/BaseLayout.vue'
 import BaseButton from '@/components/common/BaseButton.vue'
 import { technicianService } from '@/services/technician.service'
 import { parseDateOnly, toDateOnly } from '@/utils/dates'
-import type { User, Ticket } from '@/types'
+import type { User, Ticket, Building } from '@/types'
 import type {TicketStatus,TicketPriority} from '@/types'
 const ticketsStore=useTicketsStore(),router=useRouter(),route=useRoute(),{getBuildings}=useTicketService()
 const formData=ref({title:'',description:'',buildingId:null as number|null,buildingName:'',technicianName:'',assignedTo:null as string|null,attentionDate:null as Date|null,recommendations:'',observations:'',priority:'medium' as TicketPriority,status:'pending' as TicketStatus})
-const buildings=ref<any[]>([]),technicians=ref<User[]>([]),initialAssignedTo=ref<string|null>(null),errors=ref<Record<string,string>>({}),loading=ref(false),isEdit=ref(false)
+const buildings=ref<Building[]>([]),technicians=ref<User[]>([]),initialAssignedTo=ref<string|null>(null),errors=ref<Record<string,string>>({}),loading=ref(false),isEdit=ref(false)
 const priorityOptions=[{label:'Baja',value:'low'},{label:'Media',value:'medium'},{label:'Alta',value:'high'},{label:'Urgente',value:'urgent'}],statusOptions=[{label:'Pendiente',value:'pending'},{label:'En progreso',value:'in_progress'},{label:'Resuelto',value:'resolved'},{label:'Cerrado',value:'closed'},{label:'Cancelado',value:'cancelled'}]
 async function loadBuildings(){buildings.value=await getBuildings()}
 async function loadTechnicians(){technicians.value=await technicianService.list()}

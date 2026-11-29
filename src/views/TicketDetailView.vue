@@ -11,9 +11,9 @@ import BaseButton from '@/components/common/BaseButton.vue'
 import BaseCard from '@/components/common/BaseCard.vue'
 import DocumentUpload from '@/components/Tickets/DocumentUpload.vue'
 import LinkTechnicianModal from '@/components/Tickets/LinkTechnicianModal.vue'
-import type {Ticket,TicketStatus} from '@/types'
+import type { Ticket, TicketStatus, TicketDocument } from '@/types'
 const ticketsStore=useTicketsStore(),authStore=useAuthStore(),router=useRouter(),route=useRoute(),toast=useToast(),{confirm}=useConfirmDialog()
-const ticket=ref<Ticket|null>(null),documents=ref<any[]>([]),loading=ref(false),statusChanging=ref(false),showLink=ref(false)
+const ticket=ref<Ticket|null>(null),documents=ref<TicketDocument[]>([]),loading=ref(false),statusChanging=ref(false),showLink=ref(false)
 function onLinked(){showLink.value=false;loadData()}
 const statusOptions:{label:string;value:TicketStatus}[]=[{label:'Pendiente',value:'pending'},{label:'En progreso',value:'in_progress'},{label:'Resuelto',value:'resolved'},{label:'Cerrado',value:'closed'},{label:'Cancelado',value:'cancelled'}]
 const priorityLabels:Record<string,string>={low:'Baja',medium:'Media',high:'Alta',urgent:'Urgente'}

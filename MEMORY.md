@@ -8,3 +8,11 @@ Actualizada: 2026-10-26. Este archivo registra el estado operativo verificado en
 - **Build**: Vite + Vue 3 + PrimeVue servido con Railpack y fallback SPA verificado.
 - **Runtime de compilación**: Fijado a Node.js `22.23.4` (`.node-version`) el 2026-10-26 ante la vulnerabilidad crítica CVE-2026-111497.
 - **Flujos validados**: Raíz, rutas profundas (`/tickets`), login y cambio obligatorio de contraseña del administrador.
+
+## Deuda técnica remediada (2026-11-28)
+- **Chunking**: `manualChunks` en `vite.config.ts` (vue/primevue/primevue-theme/vendor). Chunk de app ~11 kB (antes ~682 kB); ningún chunk > 500 kB.
+- **Temas**: `@primevue/themes` (deprecado) retirado; se conserva `@primeuix/themes`.
+- **Dependencias (npm audit: 0 vulnerabilidades)**: `vite` 5→8, `@vitejs/plugin-vue`→6, `vue-tsc` 2→3, `axios` actualizado (follow-redirects).
+- **Tipado**: 0 `any` en `src` (catches `unknown`, `ref<Building[]>`/`ref<TicketDocument[]>`).
+- **Pruebas**: Vitest + jsdom, **21 tests** (guard de router, stores auth/tickets, servicios). `npm test`. El guard se extrajo a `src/router/guard.ts` (`resolveNavigation`).
+- Decisión registrada en ADR-001 frontend (`decisions/0001-remediacion-deuda-tecnica.md`). No cambia el contrato con el backend.

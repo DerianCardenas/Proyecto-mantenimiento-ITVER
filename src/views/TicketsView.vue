@@ -5,11 +5,12 @@ import { useTicketsStore } from '@/stores/tickets'
 import BaseLayout from '@/components/common/BaseLayout.vue'
 import TicketList from '@/components/Tickets/TicketList.vue'
 import { useTicketService } from '@/services/ticket.service'
+import type { Building } from '@/types'
 
 const ticketsStore = useTicketsStore()
 const { getBuildings } = useTicketService()
 
-const buildings = ref<any[]>([])
+const buildings = ref<Building[]>([])
 
 onMounted(async () => {
   await ticketsStore.loadTickets()

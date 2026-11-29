@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { resolveNavigation } from './guard'
 
 const LoginView = () => import('@/views/LoginView.vue')
 const DashboardView = () => import('@/views/DashboardView.vue')
@@ -32,12 +33,14 @@ router.beforeEach(async (to) => {
   const authStore = useAuthStore()
   await authStore.loadUser()
 
-  if (to.meta.requiresAuth && !authStore.isAuthenticated) return { name: 'Login', query: { redirect: to.fullPath } }
-  if (authStore.isAuthenticated && authStore.user?.mustChangePassword && to.name !== 'ChangePassword') return { name: 'ChangePassword' }
-  if (to.name === 'ChangePassword' && !authStore.user?.mustChangePassword) return { name: 'Dashboard' }
-  if (to.meta.adminOnly && !authStore.isAdmin) return { name: 'Dashboard' }
-  if (to.name === 'Login' && authStore.isAuthenticated) return { name: authStore.user?.mustChangePassword ? 'ChangePassword' : 'Dashboard' }
-  return true
+  return resolveNavigation(
+    { name: to.name, fullPath: to.fullPath, meta: to.meta as { requiresAuth?: boolean; adminOnly?: boolean } },
+    {
+      isAuthenticated: authStore.isAuthenticated,
+      isAdmin: authStore.isAdmin,
+      mustChangePassword: Boolean(authStore.user?.mustChangePassword),
+    }
+  )
 })
 
 export default router

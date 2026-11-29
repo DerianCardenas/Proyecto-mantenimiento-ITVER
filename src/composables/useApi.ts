@@ -1,6 +1,10 @@
 import { ref } from 'vue'
 import { get, post, put, del } from '@/services/api'
 
+function errorMessage(e: unknown, fallback: string): string {
+  return e instanceof Error && e.message ? e.message : fallback
+}
+
 export function useApi<T>(url: string) {
   const data = ref<T | null>(null)
   const loading = ref(false)
@@ -11,8 +15,8 @@ export function useApi<T>(url: string) {
     error.value = null
     try {
       data.value = await get<T>(url, params)
-    } catch (e: any) {
-      error.value = e.message || 'Error al obtener datos'
+    } catch (e: unknown) {
+      error.value = errorMessage(e, 'Error al obtener datos')
     } finally {
       loading.value = false
     }
@@ -23,8 +27,8 @@ export function useApi<T>(url: string) {
     error.value = null
     try {
       data.value = await post<T>(url, body)
-    } catch (e: any) {
-      error.value = e.message || 'Error al enviar datos'
+    } catch (e: unknown) {
+      error.value = errorMessage(e, 'Error al enviar datos')
     } finally {
       loading.value = false
     }
@@ -35,8 +39,8 @@ export function useApi<T>(url: string) {
     error.value = null
     try {
       data.value = await put<T>(url, body)
-    } catch (e: any) {
-      error.value = e.message || 'Error al actualizar datos'
+    } catch (e: unknown) {
+      error.value = errorMessage(e, 'Error al actualizar datos')
     } finally {
       loading.value = false
     }
@@ -47,8 +51,8 @@ export function useApi<T>(url: string) {
     error.value = null
     try {
       await del(url)
-    } catch (e: any) {
-      error.value = e.message || 'Error al eliminar'
+    } catch (e: unknown) {
+      error.value = errorMessage(e, 'Error al eliminar')
     } finally {
       loading.value = false
     }
