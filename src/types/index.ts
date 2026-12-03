@@ -123,6 +123,7 @@ export interface TicketFilters {
   priority?: TicketPriority
   buildingName?: string
   technicianName?: string
+  month?: string
   page?: number
   limit?: number
   sort?: string

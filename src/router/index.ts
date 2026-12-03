@@ -19,8 +19,8 @@ const routes = [
   { path: '/technicians', name: 'Technicians', component: TechniciansView, meta: { requiresAuth: true, adminOnly: true } },
   { path: '/tickets', name: 'Tickets', component: TicketsView, meta: { requiresAuth: true } },
   { path: '/tickets/:id', name: 'TicketDetail', component: TicketDetailView, meta: { requiresAuth: true } },
-  { path: '/tickets/new', name: 'TicketNew', component: TicketFormView, meta: { requiresAuth: true } },
-  { path: '/tickets/:id/edit', name: 'TicketEdit', component: TicketFormView, meta: { requiresAuth: true } },
+  { path: '/tickets/new', name: 'TicketNew', component: TicketFormView, meta: { requiresAuth: true, adminOnly: true } },
+  { path: '/tickets/:id/edit', name: 'TicketEdit', component: TicketFormView, meta: { requiresAuth: true, adminOnly: true } },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFoundView }
 ]
 

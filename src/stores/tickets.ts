@@ -8,6 +8,7 @@ export interface FilterState {
   priority?: string | null
   buildingName?: string | null
   technicianName?: string | null
+  month?: string | null
   dateFrom?: string | null
   dateTo?: string | null
   page?: number
