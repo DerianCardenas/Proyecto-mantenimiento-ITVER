@@ -28,3 +28,4 @@ Actualizada: 2026-12-02. Este archivo registra el estado operativo verificado en
 ## Rol técnico (2026-12-02)
 - Técnicos: no crean, editan ni eliminan tickets (rutas admin-only; `TicketNew/TicketEdit` con `adminOnly`). Solo ven tickets asignados (RLS), con filtro "Este mes" por defecto.
 - Solo pueden cambiar a En progreso / Resuelto; Resuelto exige evidencia propia (documento subido por ese técnico en el ticket). Validado en backend (`changeStatusAsTechnician`, 422 sin evidencia) y en UI.
+- UI: evidencia máx. 5 fotos/5 MB; técnico sin filtro de técnico; icono del buscador corregido; detalle de ticket en columna principal + lateral con responsive mejorado.
