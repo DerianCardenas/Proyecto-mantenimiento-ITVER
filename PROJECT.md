@@ -84,7 +84,7 @@ TICKETS                                # todo requiere JWT (authMiddleware + dbC
   PUT    /api/tickets/:id              # actualizar
   DELETE /api/tickets/:id              # eliminar
   PATCH  /api/tickets/:id/status       # cambiar solo el estado
-  POST   /api/tickets/import           # leer PDF de solicitud y sugerir ticket (no persiste)
+  POST   /api/tickets/import/parse     # admin: leer PDF de solicitud y sugerir ticket (no persiste)
   # GET /api/tickets acepta además ?folio=; crear/actualizar aceptan folio, requesterName, requesterArea, requestDate, requestCategory, room (folio único → 409)
 
 DOCUMENTS                              # montado en /api/documents (auth + dbContext)
