@@ -84,6 +84,8 @@ TICKETS                                # todo requiere JWT (authMiddleware + dbC
   PUT    /api/tickets/:id              # actualizar
   DELETE /api/tickets/:id              # eliminar
   PATCH  /api/tickets/:id/status       # cambiar solo el estado
+  POST   /api/tickets/import           # leer PDF de solicitud y sugerir ticket (no persiste)
+  # GET /api/tickets acepta además ?folio=; crear/actualizar aceptan folio, requesterName, requesterArea, requestDate, requestCategory, room (folio único → 409)
 
 DOCUMENTS                              # montado en /api/documents (auth + dbContext)
   POST   /api/documents/:ticketId      # subir archivo (multipart 'file', max 10MB)
@@ -206,8 +208,8 @@ frontend/
 4. ✅ **Backend**: Rutas → Controller → Service → DTO → Validators (compila con `tsc` strict)
 5. ✅ **Frontend**: Types → Services → Views → Components → Router (compila con `vue-tsc` + build Vite)
 6. ✅ **Integración**: API probada end-to-end local (login, RLS admin/técnico, CRUD tickets, stats)
-7. 🔄 **Integración S3**: subir/descargar PDFs requiere credenciales Backblaze B2 reales
-8. 🔄 **Despliegue**: Docker Compose → Cloudflare
+7. ✅ **Integración S3**: Backblaze B2 verificado (subida/descarga/borrado) y configurado en Railway (2026-12-02)
+8. ✅ **Despliegue**: Railway (frontend Railpack + backend Docker + PostgreSQL). Cloudflare descartado por ahora
 
 ## Reglas de Seguridad
 

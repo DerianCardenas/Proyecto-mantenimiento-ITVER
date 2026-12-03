@@ -1,6 +1,6 @@
 # Memoria de trabajo — SGM-ITVER Frontend
 
-Actualizada: 2026-10-26. Este archivo registra el estado operativo verificado en producción y decisiones clave del proyecto.
+Actualizada: 2026-12-02. Este archivo registra el estado operativo verificado en producción y decisiones clave del proyecto.
 
 ## Estado en producción (Railway)
 - **Frontend activo**: `https://hearty-caring-production.up.railway.app`
@@ -20,3 +20,7 @@ Actualizada: 2026-10-26. Este archivo registra el estado operativo verificado en
 ## Catálogo de edificios y solicitudes PDF (2026-12-02)
 - El modal de importación preselecciona el edificio detectado (prefijo `X -` del catálogo) y envía folio, solicitante, área, fecha ISO, categoría y aula como campos propios del ticket (backend migración 005).
 - El detalle del ticket muestra "Datos de la solicitud"; la búsqueda de la lista incluye folio, solicitante y aula.
+
+## Estado y pendientes (2026-12-02)
+- Formulario `TicketFormView.vue` (el activo en el router; `TicketForm.vue` no se usa) edita folio, fecha de solicitud, solicitante, área, categoría y aula.
+- Pendiente: campos de solicitud editables dentro del modal de importación (hoy se envían tal cual se extraen); tests de componentes/e2e; desactivar el proxy de Postgres y rotar contraseña (operativo, backend).
