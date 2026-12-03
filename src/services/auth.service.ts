@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import type { User, LoginPayload, LoginResponse, RegisterPayload } from '@/types'
+import type { User, LoginPayload, LoginResponse, RegisterPayload, SignupPayload } from '@/types'
 import { post, get } from './api'
 
 export const useAuthService = () => {
@@ -12,6 +12,10 @@ export const useAuthService = () => {
 
   const register = async (data: RegisterPayload) => {
     return post<User>('/auth/register', data)
+  }
+
+  const signup = async (data: SignupPayload) => {
+    return post<User>('/auth/signup', data)
   }
 
   const getCurrentUser = async (): Promise<User> => {
@@ -31,5 +35,5 @@ export const useAuthService = () => {
     localStorage.removeItem('user')
   }
 
-  return { login, register, getCurrentUser, changePassword, logout }
+  return { login, register, signup, getCurrentUser, changePassword, logout }
 }

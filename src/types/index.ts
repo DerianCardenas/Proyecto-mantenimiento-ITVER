@@ -6,7 +6,15 @@ export interface User {
   fullName: string
   isActive: boolean
   mustChangePassword: boolean
+  canCreateTickets?: boolean
+  canEditTickets?: boolean
   createdAt?: string
+}
+
+export interface SignupPayload {
+  fullName: string
+  email: string
+  password: string
 }
 
 export interface Building {

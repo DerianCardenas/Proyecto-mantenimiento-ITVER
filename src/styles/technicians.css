@@ -2,4 +2,10 @@
 .technicians-panel .empty-state{margin:20px;border:0}.technicians-panel .empty-state>i{font-size:1.45rem}
 .mobile-nav.has-technicians{grid-template-columns:repeat(3,minmax(0,1fr))}
 .p-password.w-full{display:flex;width:100%}.p-password.w-full input{width:100%}
+.technician-perms{display:flex;flex-wrap:wrap;gap:6px}
+.perm-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--primary);font-size:.72rem;font-weight:650;white-space:nowrap}
+.perm-section-label{display:block;margin-bottom:8px;color:var(--text-main);font-size:.82rem;font-weight:650}
+.perm-checkboxes{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.perm-check{display:inline-flex;align-items:center;gap:9px;margin:0;color:var(--text-main);font-size:.86rem;font-weight:500;cursor:pointer}
+.perm-check input{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}
 @media(max-width:680px){.technicians-toolbar{align-items:stretch;flex-direction:column;gap:4px;padding:16px}.technicians-toolbar .search-field{width:100%}.technician-count{padding:5px 0 0}.technicians-table-wrap{overflow:visible}.technicians-table,.technicians-table tbody{display:block;width:100%}.technicians-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}.technicians-table tr{display:block;margin:13px;padding:14px;border:1px solid var(--border);border-radius:12px}.technicians-table td{display:grid;grid-template-columns:minmax(95px,.6fr) minmax(0,1.4fr);align-items:center;gap:10px;padding:10px 0;border-top:0}.technicians-table td+td{border-top:1px solid var(--border)}.technicians-table td:before{color:var(--text-muted);content:attr(data-label);font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}.technicians-row-actions{justify-content:flex-start}.technicians-row-actions:before{align-self:center}}

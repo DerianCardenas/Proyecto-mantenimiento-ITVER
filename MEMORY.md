@@ -29,3 +29,8 @@ Actualizada: 2026-12-02. Este archivo registra el estado operativo verificado en
 - Técnicos: no crean, editan ni eliminan tickets (rutas admin-only; `TicketNew/TicketEdit` con `adminOnly`). Solo ven tickets asignados (RLS), con filtro "Este mes" por defecto.
 - Solo pueden cambiar a En progreso / Resuelto; Resuelto exige evidencia propia (documento subido por ese técnico en el ticket). Validado en backend (`changeStatusAsTechnician`, 422 sin evidencia) y en UI.
 - UI: evidencia máx. 5 fotos/5 MB; técnico sin filtro de técnico; icono del buscador corregido; detalle de ticket en columna principal + lateral con responsive mejorado.
+
+## Autoregistro y permisos por técnico (2026-12-02)
+- Ruta pública `/register` (`RegisterView` + `RegisterForm`) y enlace desde `LoginForm` para crear cuenta de técnico (`POST /api/auth/signup`).
+- `TechniciansView`: creación/edición de cuentas de técnico por el admin con checkboxes de permisos (`canCreateTickets`, `canEditTickets`) y columna de permisos en la tabla.
+- Router (`guard.ts`) y vistas (`DashboardView`, `TicketList`, `TicketCard`, `TicketDetailView`, `TicketFormView`) respetan `canCreateTickets` y `canEditTickets`. En `TicketFormView`, técnicos con permiso no ven estado ni asignación; el cierre (`closed`) sigue reservado al admin. Tests: 22 pasan.

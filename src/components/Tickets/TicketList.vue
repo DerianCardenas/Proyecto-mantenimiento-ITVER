@@ -25,7 +25,7 @@ async function handleDelete(id:string){const accepted=await confirm({title:'Elim
 onMounted(()=>{if(authStore.isAdmin)ticketsStore.loadTickets();else applyFilters()})
 </script>
 <template><section>
-<div class="page-heading"><div><h2>Tickets de mantenimiento</h2><p>Busca solicitudes y filtra por estado, prioridad o responsable.</p></div><div class="page-heading-actions"><BaseButton v-if="authStore.isAdmin" label="Importar PDF" icon="fa-solid fa-file-arrow-up" severity="secondary" @click="showImport=true"/><BaseButton v-if="authStore.isAdmin" label="Nuevo ticket" icon="fa-solid fa-plus" severity="primary" @click="router.push({name:'TicketNew'})"/></div></div>
+<div class="page-heading"><div><h2>Tickets de mantenimiento</h2><p>Busca solicitudes y filtra por estado, prioridad o responsable.</p></div><div class="page-heading-actions"><BaseButton v-if="authStore.isAdmin" label="Importar PDF" icon="fa-solid fa-file-arrow-up" severity="secondary" @click="showImport=true"/><BaseButton v-if="authStore.canCreateTickets" label="Nuevo ticket" icon="fa-solid fa-plus" severity="primary" @click="router.push({name:'TicketNew'})"/></div></div>
 <ImportPdfModal v-if="showImport" @close="showImport=false" @imported="onImported"/>
 <section class="base-card filter-panel" aria-label="Filtros de tickets"><div class="filter-toolbar"><div class="filter-fields">
 <div class="filter-field search-field"><label for="ticket-search">Buscar</label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><InputText id="ticket-search" v-model="searchQuery" placeholder="Título, edificio o técnico" class="w-full"/></div>

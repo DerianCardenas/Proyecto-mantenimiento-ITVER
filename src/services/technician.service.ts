@@ -1,8 +1,21 @@
 import type { User } from '@/types'
 import { get, post, put, del } from './api'
 
-export type TechnicianInput = { fullName: string; email: string; password: string }
-export type TechnicianUpdate = { fullName?: string; email?: string; password?: string; isActive?: boolean }
+export type TechnicianInput = {
+  fullName: string
+  email: string
+  password: string
+  canCreateTickets?: boolean
+  canEditTickets?: boolean
+}
+export type TechnicianUpdate = {
+  fullName?: string
+  email?: string
+  password?: string
+  isActive?: boolean
+  canCreateTickets?: boolean
+  canEditTickets?: boolean
+}
 
 export const technicianService = {
   list: (includeInactive = false) => get<User[]>('/technicians', includeInactive ? { includeInactive: true } : undefined),

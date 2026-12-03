@@ -7,12 +7,14 @@ export interface GuardAuthState {
   isAuthenticated: boolean
   isAdmin: boolean
   mustChangePassword: boolean
+  canCreateTickets?: boolean
+  canEditTickets?: boolean
 }
 
 export interface GuardRoute {
   name?: string | null | symbol
   fullPath: string
-  meta: { requiresAuth?: boolean; adminOnly?: boolean }
+  meta: { requiresAuth?: boolean; adminOnly?: boolean; permission?: 'createTicket' | 'editTicket' }
 }
 
 export type GuardResult = true | { name: string; query?: Record<string, string> }
@@ -30,7 +32,13 @@ export function resolveNavigation(to: GuardRoute, auth: GuardAuthState): GuardRe
   if (to.meta.adminOnly && !auth.isAdmin) {
     return { name: 'Dashboard' }
   }
-  if (to.name === 'Login' && auth.isAuthenticated) {
+  if (to.meta.permission === 'createTicket' && !auth.isAdmin && !auth.canCreateTickets) {
+    return { name: 'Dashboard' }
+  }
+  if (to.meta.permission === 'editTicket' && !auth.isAdmin && !auth.canEditTickets) {
+    return { name: 'Dashboard' }
+  }
+  if ((to.name === 'Login' || to.name === 'Register') && auth.isAuthenticated) {
     return { name: auth.mustChangePassword ? 'ChangePassword' : 'Dashboard' }
   }
   return true

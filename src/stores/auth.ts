@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import type { User, LoginPayload, RegisterPayload } from '@/types'
+import type { User, LoginPayload, RegisterPayload, SignupPayload } from '@/types'
 import { useAuthService } from '@/services/auth.service'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -8,11 +8,13 @@ export const useAuthStore = defineStore('auth', () => {
   const isAuthenticated = ref(false)
   const initialized = ref(false)
 
-  const { login: authLogin, register: authRegister, logout: authLogout, getCurrentUser, changePassword: authChangePassword } = useAuthService()
+  const { login: authLogin, register: authRegister, signup: authSignup, logout: authLogout, getCurrentUser, changePassword: authChangePassword } = useAuthService()
 
   const userRole = computed(() => user.value?.role ?? '')
   const isAdmin = computed(() => user.value?.role === 'admin')
   const isTechnician = computed(() => user.value?.role === 'technician')
+  const canCreateTickets = computed(() => isAdmin.value || Boolean(user.value?.canCreateTickets))
+  const canEditTickets = computed(() => isAdmin.value || Boolean(user.value?.canEditTickets))
 
   async function login(credentials: LoginPayload) {
     const response = await authLogin(credentials)
@@ -24,6 +26,10 @@ export const useAuthStore = defineStore('auth', () => {
   async function register(data: RegisterPayload) {
     const newUser = await authRegister(data)
     return newUser
+  }
+
+  async function signup(data: SignupPayload) {
+    return authSignup(data)
   }
 
   function logout() {
@@ -59,5 +65,5 @@ export const useAuthStore = defineStore('auth', () => {
     initialized.value = true
   }
 
-  return { user, isAuthenticated, initialized, userRole, isAdmin, isTechnician, login, register, logout, loadUser, changePassword }
+  return { user, isAuthenticated, initialized, userRole, isAdmin, isTechnician, canCreateTickets, canEditTickets, login, register, signup, logout, loadUser, changePassword }
 })

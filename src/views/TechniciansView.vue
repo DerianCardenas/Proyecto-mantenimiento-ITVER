@@ -16,7 +16,7 @@ const search = ref('')
 const dialogOpen = ref(false)
 const editingId = ref<string | null>(null)
 const errors = ref<Record<string, string>>({})
-const form = reactive({ fullName: '', email: '', password: '' })
+const form = reactive({ fullName: '', email: '', password: '', canCreateTickets: false, canEditTickets: false })
 
 const filteredTechnicians = computed(() => {
   const query = search.value.trim().toLocaleLowerCase('es-MX')
@@ -41,6 +41,8 @@ function resetForm() {
   form.fullName = ''
   form.email = ''
   form.password = ''
+  form.canCreateTickets = false
+  form.canEditTickets = false
   errors.value = {}
 }
 
@@ -55,6 +57,8 @@ function openEdit(technician: User) {
   form.fullName = technician.fullName
   form.email = technician.email
   form.password = ''
+  form.canCreateTickets = Boolean(technician.canCreateTickets)
+  form.canEditTickets = Boolean(technician.canEditTickets)
   errors.value = {}
   dialogOpen.value = true
 }
@@ -74,15 +78,23 @@ async function saveTechnician() {
   saving.value = true
   try {
     if (editingId.value) {
-      const data: { fullName: string; email: string; password?: string } = {
+      const data: { fullName: string; email: string; password?: string; canCreateTickets: boolean; canEditTickets: boolean } = {
         fullName: form.fullName.trim(),
         email: form.email.trim(),
+        canCreateTickets: form.canCreateTickets,
+        canEditTickets: form.canEditTickets,
       }
       if (form.password) data.password = form.password
       await technicianService.update(editingId.value, data)
-      toast.add({ severity: 'success', summary: 'Técnico actualizado', detail: form.password ? 'Se solicitará cambiar la contraseña al iniciar sesión.' : 'Los datos se guardaron correctamente.', life: 3500 })
+      toast.add({ severity: 'success', summary: 'Técnico actualizado', detail: form.password ? 'Se solicitará cambiar la contraseña al iniciar sesión.' : 'Los datos y permisos se guardaron correctamente.', life: 3500 })
     } else {
-      await technicianService.create({ fullName: form.fullName.trim(), email: form.email.trim(), password: form.password })
+      await technicianService.create({
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        password: form.password,
+        canCreateTickets: form.canCreateTickets,
+        canEditTickets: form.canEditTickets,
+      })
       toast.add({ severity: 'success', summary: 'Técnico registrado', detail: 'Deberá cambiar su contraseña al iniciar sesión.', life: 4000 })
     }
     dialogOpen.value = false
@@ -147,11 +159,18 @@ onMounted(loadTechnicians)
         </div>
         <div v-else class="technicians-table-wrap">
           <table class="technicians-table">
-            <thead><tr><th>Nombre</th><th>Correo electrónico</th><th>Acceso</th><th class="technicians-actions-heading">Acciones</th></tr></thead>
+            <thead><tr><th>Nombre</th><th>Correo electrónico</th><th>Permisos</th><th>Acceso</th><th class="technicians-actions-heading">Acciones</th></tr></thead>
             <tbody>
               <tr v-for="technician in filteredTechnicians" :key="technician.id">
                 <td data-label="Nombre"><div class="technician-name-cell"><span class="user-avatar" aria-hidden="true">{{ technician.fullName.split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('') }}</span><strong>{{ technician.fullName }}</strong></div></td>
                 <td data-label="Correo electrónico">{{ technician.email }}</td>
+                <td data-label="Permisos">
+                  <div class="technician-perms">
+                    <span v-if="technician.canCreateTickets" class="perm-badge">Crear tickets</span>
+                    <span v-if="technician.canEditTickets" class="perm-badge">Editar tickets</span>
+                    <span v-if="!technician.canCreateTickets && !technician.canEditTickets" class="text-small text-muted">Solo seguimiento</span>
+                  </div>
+                </td>
                 <td data-label="Acceso"><span :class="['technician-state', technician.isActive ? 'is-active' : 'is-inactive']">{{ technician.isActive ? 'Activo' : 'Inactivo' }}</span><span v-if="technician.mustChangePassword" class="technician-pending-password">Cambio de contraseña pendiente</span></td>
                 <td data-label="Acciones" class="technicians-row-actions">
                   <Button icon="fa-regular fa-pen-to-square" text rounded aria-label="Editar técnico" title="Editar técnico" @click="openEdit(technician)" />
@@ -172,6 +191,14 @@ onMounted(loadTechnicians)
             <div class="form-field form-field--full"><label for="technician-name">Nombre completo</label><InputText id="technician-name" v-model="form.fullName" class="w-full" autocomplete="name" placeholder="Nombre y apellidos" :aria-invalid="!!errors.fullName"/><span v-if="errors.fullName" class="field-error" role="alert">{{ errors.fullName }}</span></div>
             <div class="form-field form-field--full"><label for="technician-email">Correo electrónico</label><InputText id="technician-email" v-model="form.email" class="w-full" type="email" autocomplete="email" placeholder="tecnico@itver.edu.mx" :aria-invalid="!!errors.email"/><span v-if="errors.email" class="field-error" role="alert">{{ errors.email }}</span></div>
             <div class="form-field form-field--full"><label for="technician-password">{{ editingId ? 'Nueva contraseña (opcional)' : 'Contraseña inicial' }}</label><Password inputId="technician-password" v-model="form.password" class="w-full" :feedback="false" :toggleMask="true" :autocomplete="editingId ? 'new-password' : 'new-password'" :placeholder="editingId ? 'Déjala vacía para conservarla' : 'Al menos 8 caracteres'" :aria-invalid="!!errors.password"/><span v-if="errors.password" class="field-error" role="alert">{{ errors.password }}</span></div>
+            <div class="form-field form-field--full">
+              <span class="perm-section-label">Permisos sobre tickets</span>
+              <div class="perm-checkboxes">
+                <label class="perm-check"><input type="checkbox" v-model="form.canCreateTickets" /><span>Puede crear tickets</span></label>
+                <label class="perm-check"><input type="checkbox" v-model="form.canEditTickets" /><span>Puede editar tickets asignados</span></label>
+              </div>
+              <span class="text-small text-muted">El cierre definitivo (Cerrado/Completado) siempre queda reservado para el administrador.</span>
+            </div>
             <div class="form-actions form-field--full"><Button label="Cancelar" severity="secondary" type="button" @click="dialogOpen = false"/><Button :label="saving ? 'Guardando…' : 'Guardar técnico'" icon="fa-regular fa-floppy-disk" type="submit" :loading="saving"/></div>
           </form>
         </section>

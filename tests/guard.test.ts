@@ -34,8 +34,19 @@ describe('resolveNavigation (guarda de router)', () => {
     expect(resolveNavigation(route('Technicians', { requiresAuth: true, adminOnly: true }), admin)).toBe(true)
   })
 
-  it('redirige fuera de Login a un usuario ya autenticado', () => {
+  it('redirige fuera de Login y Register a un usuario ya autenticado', () => {
     expect(resolveNavigation(route('Login', { requiresAuth: false }), admin)).toEqual({ name: 'Dashboard' })
+    expect(resolveNavigation(route('Register', { requiresAuth: false }), admin)).toEqual({ name: 'Dashboard' })
     expect(resolveNavigation(route('Login', { requiresAuth: false }), techMustChange)).toEqual({ name: 'ChangePassword' })
+  })
+
+  it('controla permisos de crear/editar tickets para técnicos', () => {
+    const techCreator: GuardAuthState = { ...tech, canCreateTickets: true }
+    const techEditor: GuardAuthState = { ...tech, canEditTickets: true }
+    expect(resolveNavigation(route('TicketNew', { requiresAuth: true, permission: 'createTicket' }), tech)).toEqual({ name: 'Dashboard' })
+    expect(resolveNavigation(route('TicketNew', { requiresAuth: true, permission: 'createTicket' }), techCreator)).toBe(true)
+    expect(resolveNavigation(route('TicketEdit', { requiresAuth: true, permission: 'editTicket' }), tech)).toEqual({ name: 'Dashboard' })
+    expect(resolveNavigation(route('TicketEdit', { requiresAuth: true, permission: 'editTicket' }), techEditor)).toBe(true)
+    expect(resolveNavigation(route('TicketNew', { requiresAuth: true, permission: 'createTicket' }), admin)).toBe(true)
   })
 })
