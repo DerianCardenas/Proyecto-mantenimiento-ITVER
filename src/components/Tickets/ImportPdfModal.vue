@@ -75,7 +75,7 @@ async function onFileChange(event: Event) {
     form.value = {
       title: result.title,
       description: result.description,
-      buildingId: null,
+      buildingId: buildings.value.find((b) => result.parsed.edificio && b.name.startsWith(`${result.parsed.edificio} -`))?.id ?? null,
       attentionDate: null,
       priority: result.priority,
       observations: result.observations,
@@ -108,6 +108,12 @@ async function createFromPdf() {
       attentionDate: toDateOnly(form.value.attentionDate),
       priority: form.value.priority,
       observations: form.value.observations,
+      folio: suggestion.value?.parsed.folio ?? null,
+      requesterName: suggestion.value?.parsed.solicitante ?? null,
+      requesterArea: suggestion.value?.parsed.area ?? null,
+      requestDate: suggestion.value?.parsed.fechaIso ?? null,
+      requestCategory: suggestion.value?.parsed.categoria ?? null,
+      room: suggestion.value?.parsed.aula ?? null,
     }
     const ticket = await ticketsStore.create(payload)
 

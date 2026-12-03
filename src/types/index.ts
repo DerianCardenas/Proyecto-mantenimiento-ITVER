@@ -28,6 +28,12 @@ export interface Ticket {
   attentionDate: string | null
   recommendations: string | null
   observations: string | null
+  folio: string | null
+  requesterName: string | null
+  requesterArea: string | null
+  requestDate: string | null
+  requestCategory: string | null
+  room: string | null
   status: TicketStatus
   priority: TicketPriority
   createdBy: string | null
@@ -97,6 +103,9 @@ export interface ParsedSolicitud {
   fecha: string | null
   categoria: string | null
   descripcion: string | null
+  fechaIso: string | null
+  edificio: string | null
+  aula: string | null
 }
 
 export interface ImportTicketSuggestion {

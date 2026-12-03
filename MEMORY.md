@@ -16,3 +16,7 @@ Actualizada: 2026-10-26. Este archivo registra el estado operativo verificado en
 - **Tipado**: 0 `any` en `src` (catches `unknown`, `ref<Building[]>`/`ref<TicketDocument[]>`).
 - **Pruebas**: Vitest + jsdom, **21 tests** (guard de router, stores auth/tickets, servicios). `npm test`. El guard se extrajo a `src/router/guard.ts` (`resolveNavigation`).
 - Decisión registrada en ADR-001 frontend (`decisions/0001-remediacion-deuda-tecnica.md`). No cambia el contrato con el backend.
+
+## Catálogo de edificios y solicitudes PDF (2026-12-02)
+- El modal de importación preselecciona el edificio detectado (prefijo `X -` del catálogo) y envía folio, solicitante, área, fecha ISO, categoría y aula como campos propios del ticket (backend migración 005).
+- El detalle del ticket muestra "Datos de la solicitud"; la búsqueda de la lista incluye folio, solicitante y aula.
