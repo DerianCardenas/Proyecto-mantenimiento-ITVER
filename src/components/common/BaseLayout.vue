@@ -11,7 +11,7 @@ const userName=computed(()=>authStore.user?.fullName||'Usuario')
 const initials=computed(()=>userName.value.split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]?.toUpperCase()).join(''))
 const roleLabels: Record<string,string> = {admin:'Administrador',technician:'Técnico',receptionist:'Recepción'}
 const roleLabel=computed(()=>roleLabels[authStore.userRole]||'Personal')
-function handleLogout(){authStore.logout();router.push({name:'Login'})}
+function handleLogout(){authStore.logout();router.replace({name:'Login'})}
 </script>
 <template>
 <div class="app-shell">

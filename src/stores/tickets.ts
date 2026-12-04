@@ -34,7 +34,7 @@ export const useTicketsStore = defineStore('tickets', () => {
 
   const {
     getTickets, getTicket, createTicket, updateTicket, updateStatus,
-    deleteTicket, getStats, uploadDocument, getDocuments
+    deleteTicket, getStats, uploadDocument, getDocuments, deleteDocument
   } = useTicketService()
 
   async function loadTickets(params?: TicketFilters | FilterState) {
@@ -102,9 +102,31 @@ export const useTicketsStore = defineStore('tickets', () => {
     return getDocuments(ticketId)
   }
 
+  async function removeDocument(id: string) {
+    return deleteDocument(id)
+  }
+
+  function clearSessionData() {
+    tickets.value = []
+    currentTicket.value = null
+    total.value = 0
+    totalPages.value = 0
+    filters.value = {
+      status: null,
+      priority: null,
+      buildingName: null,
+      technicianName: null,
+      month: null,
+      dateFrom: null,
+      dateTo: null,
+      page: 1,
+      limit: 10,
+    }
+  }
+
   return {
     tickets, currentTicket, total, totalPages, filters, loading,
     loadTickets, loadTicket, create, update, remove, changeStatus,
-    loadStats, uploadDoc, setFilters, listDocuments
+    loadStats, uploadDoc, setFilters, listDocuments, removeDocument, clearSessionData
   }
 })

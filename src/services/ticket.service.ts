@@ -40,7 +40,11 @@ export const useTicketService = () => {
   }
 
   const getDownloadUrl = async (fileKey: string) => {
-    return get<{ downloadUrl: string; document: TicketDocument }>(`/documents/download/${encodeURIComponent(fileKey)}`)
+    return get<{ downloadUrl: string; previewUrl?: string; document: TicketDocument }>(`/documents/download/${encodeURIComponent(fileKey)}`)
+  }
+
+  const deleteDocument = async (id: string) => {
+    return del<{ id: string }>(`/documents/${id}`)
   }
 
   const getBuildings = async () => {
@@ -54,7 +58,7 @@ export const useTicketService = () => {
 
   return {
     getTickets, getTicket, createTicket, updateTicket, updateStatus,
-    deleteTicket, getStats, uploadDocument, getDocuments, getDownloadUrl, getBuildings, importPdf
+    deleteTicket, getStats, uploadDocument, getDocuments, getDownloadUrl, deleteDocument, getBuildings, importPdf
   }
 }
 

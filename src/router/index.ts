@@ -4,6 +4,8 @@ import { resolveNavigation } from './guard'
 
 const LoginView = () => import('@/views/LoginView.vue')
 const RegisterView = () => import('@/views/RegisterView.vue')
+const ForgotPasswordView = () => import('@/views/ForgotPasswordView.vue')
+const ResetPasswordView = () => import('@/views/ResetPasswordView.vue')
 const DashboardView = () => import('@/views/DashboardView.vue')
 const TicketsView = () => import('@/views/TicketsView.vue')
 const TicketDetailView = () => import('@/views/TicketDetailView.vue')
@@ -15,6 +17,8 @@ const NotFoundView = () => import('@/views/NotFoundView.vue')
 const routes = [
   { path: '/login', name: 'Login', component: LoginView, meta: { requiresAuth: false } },
   { path: '/register', name: 'Register', component: RegisterView, meta: { requiresAuth: false } },
+  { path: '/forgot-password', name: 'ForgotPassword', component: ForgotPasswordView, meta: { requiresAuth: false } },
+  { path: '/reset-password', name: 'ResetPassword', component: ResetPasswordView, meta: { requiresAuth: false } },
   { path: '/change-password', name: 'ChangePassword', component: ChangePasswordView, meta: { requiresAuth: true } },
   { path: '/', name: 'Dashboard', component: DashboardView, meta: { requiresAuth: true } },
   { path: '/technicians', name: 'Technicians', component: TechniciansView, meta: { requiresAuth: true, adminOnly: true } },

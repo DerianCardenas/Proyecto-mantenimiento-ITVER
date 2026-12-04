@@ -38,7 +38,7 @@ export function resolveNavigation(to: GuardRoute, auth: GuardAuthState): GuardRe
   if (to.meta.permission === 'editTicket' && !auth.isAdmin && !auth.canEditTickets) {
     return { name: 'Dashboard' }
   }
-  if ((to.name === 'Login' || to.name === 'Register') && auth.isAuthenticated) {
+  if ((to.name === 'Login' || to.name === 'Register' || to.name === 'ForgotPassword' || to.name === 'ResetPassword') && auth.isAuthenticated) {
     return { name: auth.mustChangePassword ? 'ChangePassword' : 'Dashboard' }
   }
   return true

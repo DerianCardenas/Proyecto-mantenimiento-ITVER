@@ -14,8 +14,10 @@ describe('resolveNavigation (guarda de router)', () => {
     expect(r).toEqual({ name: 'Login', query: { redirect: '/tickets' } })
   })
 
-  it('permite una ruta pública sin sesión', () => {
+  it('permite rutas públicas sin sesión', () => {
     expect(resolveNavigation(route('Login', { requiresAuth: false }), anon)).toBe(true)
+    expect(resolveNavigation(route('ForgotPassword', { requiresAuth: false }), anon)).toBe(true)
+    expect(resolveNavigation(route('ResetPassword', { requiresAuth: false }), anon)).toBe(true)
   })
 
   it('fuerza ChangePassword cuando el usuario debe cambiar contraseña', () => {
@@ -34,9 +36,11 @@ describe('resolveNavigation (guarda de router)', () => {
     expect(resolveNavigation(route('Technicians', { requiresAuth: true, adminOnly: true }), admin)).toBe(true)
   })
 
-  it('redirige fuera de Login y Register a un usuario ya autenticado', () => {
+  it('redirige fuera de Login, Register y recuperación a un usuario ya autenticado', () => {
     expect(resolveNavigation(route('Login', { requiresAuth: false }), admin)).toEqual({ name: 'Dashboard' })
     expect(resolveNavigation(route('Register', { requiresAuth: false }), admin)).toEqual({ name: 'Dashboard' })
+    expect(resolveNavigation(route('ForgotPassword', { requiresAuth: false }), admin)).toEqual({ name: 'Dashboard' })
+    expect(resolveNavigation(route('ResetPassword', { requiresAuth: false }), admin)).toEqual({ name: 'Dashboard' })
     expect(resolveNavigation(route('Login', { requiresAuth: false }), techMustChange)).toEqual({ name: 'ChangePassword' })
   })
 

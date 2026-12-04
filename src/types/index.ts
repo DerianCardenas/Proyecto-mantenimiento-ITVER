@@ -63,6 +63,7 @@ export interface TicketDocument {
   fileSize: number | null
   uploadedBy: string | null
   uploadedAt: string
+  previewUrl?: string
 }
 
 export interface LoginPayload {

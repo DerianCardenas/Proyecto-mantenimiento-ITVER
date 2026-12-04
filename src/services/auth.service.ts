@@ -30,10 +30,18 @@ export const useAuthService = () => {
     return user
   }
 
+  const forgotPassword = async (email: string): Promise<{ sent: boolean }> => {
+    return post<{ sent: boolean }>('/auth/forgot-password', { email })
+  }
+
+  const resetPassword = async (token: string, password: string): Promise<{ reset: boolean }> => {
+    return post<{ reset: boolean }>('/auth/reset-password', { token, password })
+  }
+
   const logout = () => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
   }
 
-  return { login, register, signup, getCurrentUser, changePassword, logout }
+  return { login, register, signup, getCurrentUser, changePassword, forgotPassword, resetPassword, logout }
 }
